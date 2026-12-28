@@ -28,23 +28,29 @@ final class MacawSlenderModel {
         bird.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(60, 0).addBox(-4.0F, -5.84F, -5.04F, 8.0F, 8.0F, 9.0F)
                 .texOffs(74, 22).addBox(-3.5F, -6.71F, -4.55F, 7.0F, 1.0F, 8.0F)
-                .texOffs(0, 37).addBox(-2.5F, -2.64F, -8.34F, 5.0F, 3.0F, 4.0F)
+                .texOffs(0, 37).addBox(-2.5F, -2.64F, -7.34F, 5.0F, 3.0F, 3.0F)
                 .texOffs(31, 37).addBox(-2.0F, 0.01F, -7.14F, 4.0F, 2.0F, 3.0F)
                 .texOffs(55, 37).addBox(-1.5F, 0.16F, -8.28F, 3.0F, 2.0F, 2.0F)
-                .texOffs(72, 37).addBox(-2.0F, -3.54F, -5.83F, 4.0F, 1.0F, 1.0F),
+                .texOffs(72, 37).addBox(-2.0F, -3.54F, -5.83F, 4.0F, 1.0F, 1.0F)
+                .texOffs(75, 218).addBox(-2.0F, -1.45F, -8.34F, 4.0F, 2.0F, 2.0F)
+                .texOffs(88, 218).addBox(-1.5F, -3.25F, -7.06F, 3.0F, 1.0F, 2.0F)
+                .texOffs(99, 218).addBox(-1.0F, 1.94F, -8.16F, 2.0F, 1.0F, 1.0F),
             PartPose.offset(0.0F, -15.93F, -2.79F));
 
         bird.addOrReplaceChild("tail", CubeListBuilder.create()
                 .texOffs(0, 82).addBox(-3.5F, -1.18F, -0.5F, 7.0F, 2.0F, 13.0F, new CubeDeformation(-0.085F))
                 .texOffs(52, 82).addBox(-2.0F, -1.31F, 11.85F, 4.0F, 2.0F, 15.0F)
-                .texOffs(0, 110).addBox(-1.0F, -0.44F, 26.2F, 2.0F, 1.0F, 7.0F),
+                .texOffs(0, 110).addBox(-1.0F, -0.44F, 26.2F, 2.0F, 1.0F, 7.0F)
+                .texOffs(26, 218).addBox(-2.5F, -1.48F, 0.05F, 5.0F, 1.0F, 8.0F),
             PartPose.offsetAndRotation(0.0F, -7.05F, 4.14F, -0.1484F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_wing", CubeListBuilder.create()
                 .texOffs(0, 52).addBox(0.0F, -0.67F, -2.85F, 2.0F, 13.0F, 7.0F)
-                .texOffs(68, 52).addBox(-0.09F, 10.71F, -0.99F, 1.0F, 10.0F, 5.0F)
+                .texOffs(68, 52).addBox(-0.09F, 10.71F, -0.99F, 1.0F, 7.0F, 5.0F)
                 .texOffs(0, 200).addBox(1.37F, -0.9F, -2.37F, 1.0F, 6.0F, 5.0F)
-                .texOffs(70, 200).addBox(0.24F, 10.51F, 0.46F, 1.0F, 6.0F, 4.0F),
+                .texOffs(70, 200).addBox(0.24F, 10.51F, 0.46F, 1.0F, 6.0F, 4.0F)
+                .texOffs(0, 218).addBox(1.22F, 4.6F, -1.48F, 1.0F, 5.0F, 5.0F)
+                .texOffs(53, 218).addBox(0.005F, 16.81F, -0.25F, 1.0F, 4.0F, 4.0F),
             PartPose.offsetAndRotation(4.37F, -16.01F, 0.12F, 0.7854F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_leg", CubeListBuilder.create()
@@ -59,9 +65,11 @@ final class MacawSlenderModel {
 
         bird.addOrReplaceChild("right_wing", CubeListBuilder.create()
                 .texOffs(33, 52).addBox(-2.0F, -0.67F, -2.85F, 2.0F, 13.0F, 7.0F)
-                .texOffs(88, 52).addBox(-0.91F, 10.71F, -0.99F, 1.0F, 10.0F, 5.0F)
+                .texOffs(88, 52).addBox(-0.91F, 10.71F, -0.99F, 1.0F, 7.0F, 5.0F)
                 .texOffs(33, 200).addBox(-2.37F, -0.9F, -2.37F, 1.0F, 6.0F, 5.0F)
-                .texOffs(96, 200).addBox(-1.24F, 10.51F, 0.46F, 1.0F, 6.0F, 4.0F),
+                .texOffs(96, 200).addBox(-1.24F, 10.51F, 0.46F, 1.0F, 6.0F, 4.0F)
+                .texOffs(13, 218).addBox(-2.22F, 4.6F, -1.48F, 1.0F, 5.0F, 5.0F)
+                .texOffs(64, 218).addBox(-1.005F, 16.81F, -0.25F, 1.0F, 4.0F, 4.0F),
             PartPose.offsetAndRotation(-4.37F, -16.01F, 0.12F, 0.7854F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("right_leg", CubeListBuilder.create()

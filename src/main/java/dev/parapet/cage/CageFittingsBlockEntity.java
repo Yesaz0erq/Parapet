@@ -22,12 +22,18 @@ public final class CageFittingsBlockEntity extends BlockEntity {
     private ItemContainerContents fittings = ItemContainerContents.EMPTY;
     private int occupiedSeconds;
     private long nextOccupiedSecond;
+    // Transient, server-side only. A neighbour may break the shell before the item is consumed.
+    private boolean placing;
 
     public CageFittingsBlockEntity(BlockPos pos, BlockState state) {
         super(ParapetFurniture.CAGE_FITTINGS, pos, state);
     }
 
     public ItemContainerContents fittings() { return fittings; }
+
+    public boolean isPlacing() { return placing; }
+
+    public void setPlacing(boolean value) { placing = value; }
 
     public boolean needsCleaning() { return occupiedSeconds == SECONDS_UNTIL_DIRTY; }
 

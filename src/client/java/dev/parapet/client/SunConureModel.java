@@ -30,20 +30,24 @@ final class SunConureModel {
                 .texOffs(85, 12).addBox(-1.5F, -2.3F, -6.0F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.055F))
                 .texOffs(105, 12).addBox(-1.5F, -0.48F, -5.55F, 3.0F, 1.0F, 2.0F, new CubeDeformation(-0.018F))
                 .texOffs(85, 22).addBox(-1.0F, -1.06F, -5.93F, 2.0F, 2.0F, 1.0F)
-                .texOffs(98, 23).addBox(-1.5F, -3.27F, -5.15F, 3.0F, 1.0F, 1.0F),
+                .texOffs(98, 23).addBox(-1.5F, -3.27F, -5.15F, 3.0F, 1.0F, 1.0F)
+                .texOffs(53, 92).addBox(-1.0F, -2.75F, -5.48F, 2.0F, 1.0F, 1.0F),
             PartPose.offset(0.0F, -11.6F, -2.3F));
 
         bird.addOrReplaceChild("tail", CubeListBuilder.create()
                 .texOffs(42, 25).addBox(-2.5F, -0.22F, -0.39F, 5.0F, 1.0F, 8.0F)
                 .texOffs(42, 40).addBox(-1.5F, -0.3F, 6.81F, 3.0F, 1.0F, 11.0F)
-                .texOffs(22, 50).addBox(-0.5F, -0.41F, 17.03F, 1.0F, 1.0F, 7.0F),
+                .texOffs(22, 50).addBox(-0.5F, -0.41F, 17.03F, 1.0F, 1.0F, 7.0F)
+                .texOffs(22, 92).addBox(-1.5F, -0.52F, 0.16F, 3.0F, 1.0F, 5.0F),
             PartPose.offsetAndRotation(0.0F, -5.35F, 3.65F, -0.2007F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_wing", CubeListBuilder.create()
                 .texOffs(0, 28).addBox(0.0F, -0.76F, -2.18F, 1.0F, 8.0F, 5.0F)
-                .texOffs(20, 28).addBox(-0.05F, 6.07F, 0.32F, 1.0F, 7.0F, 3.0F)
+                .texOffs(20, 28).addBox(-0.05F, 6.07F, 0.32F, 1.0F, 5.0F, 3.0F)
                 .texOffs(76, 65).addBox(0.36F, -1.04F, -2.46F, 1.0F, 4.0F, 4.0F)
-                .texOffs(87, 65).addBox(0.15F, 6.95F, 1.24F, 1.0F, 5.0F, 3.0F),
+                .texOffs(87, 65).addBox(0.15F, 6.95F, 1.24F, 1.0F, 5.0F, 3.0F)
+                .texOffs(0, 92).addBox(0.22F, 2.31F, -1.81F, 1.0F, 3.0F, 4.0F)
+                .texOffs(39, 92).addBox(0.045F, 10.17F, 1.06F, 1.0F, 3.0F, 2.0F),
             PartPose.offsetAndRotation(3.42F, -11.9F, 0.22F, 0.8203F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_leg", CubeListBuilder.create()
@@ -58,9 +62,11 @@ final class SunConureModel {
 
         bird.addOrReplaceChild("right_wing", CubeListBuilder.create()
                 .texOffs(0, 28).addBox(-1.0F, -0.76F, -2.18F, 1.0F, 8.0F, 5.0F)
-                .texOffs(20, 28).addBox(-0.95F, 6.07F, 0.32F, 1.0F, 7.0F, 3.0F)
+                .texOffs(20, 28).addBox(-0.95F, 6.07F, 0.32F, 1.0F, 5.0F, 3.0F)
                 .texOffs(96, 65).addBox(-1.36F, -1.04F, -2.46F, 1.0F, 4.0F, 4.0F)
-                .texOffs(107, 65).addBox(-1.15F, 6.95F, 1.24F, 1.0F, 5.0F, 3.0F),
+                .texOffs(107, 65).addBox(-1.15F, 6.95F, 1.24F, 1.0F, 5.0F, 3.0F)
+                .texOffs(11, 92).addBox(-1.22F, 2.31F, -1.81F, 1.0F, 3.0F, 4.0F)
+                .texOffs(46, 92).addBox(-1.045F, 10.17F, 1.06F, 1.0F, 3.0F, 2.0F),
             PartPose.offsetAndRotation(-3.42F, -11.9F, 0.22F, 0.8203F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("right_leg", CubeListBuilder.create()

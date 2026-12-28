@@ -479,5 +479,7 @@
   "gui.parapet.guide.housing": "Housing",
   "gui.parapet.guide.controls_cage": "Hold your bird in a carrier or with Carry On. Use an open cage with room, or a stand nearby. Sneak-use a cage with both hands empty to release one bird.",
   "message.parapet.cage.space_occupied": "An entity is in the way. Clear space for the cage.",
+  "message.parapet.cage.no_room": "Clear %1$s × %2$s × %3$s blocks (width × depth × height) for the cage.",
+  "message.parapet.cage.placement_cancelled": "The cage couldn't be placed intact. You still have it. Try another spot.",
   "message.parapet.cage.need_open_space": "Open a cage with enough room within four blocks of the stand."
 }

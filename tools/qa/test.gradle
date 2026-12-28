@@ -1,0 +1,24 @@
+// Opt in with gradlew -I tools/qa/test.gradle runClient. Normal builds never load this file.
+allprojects { project ->
+    project.afterEvaluate {
+        def compileTests = project.tasks.register('compileCageTests', JavaCompile) { task ->
+            task.source = project.fileTree('tools/qa') { include '*.java' }
+            task.classpath = project.sourceSets.client.compileClasspath + project.sourceSets.main.output
+            task.destinationDirectory.set(project.layout.buildDirectory.dir('qa/classes'))
+            task.options.release.set(25)
+            task.options.encoding = 'UTF-8'
+        }
+        def testJar = project.tasks.register('cageTestJar', Jar) { task ->
+            task.archiveFileName.set('parapet-test.jar')
+            task.destinationDirectory.set(project.layout.buildDirectory.dir('qa'))
+            task.from(compileTests.flatMap { it.destinationDirectory })
+            task.from('tools/qa/resources')
+        }
+        project.tasks.named('runClient') { task ->
+            task.dependsOn(testJar)
+            task.systemProperty('fabric.addMods', project.layout.buildDirectory.file('qa/parapet-test.jar').get().asFile.absolutePath)
+            task.systemProperty('fabric.client.gametest', 'true')
+            task.systemProperty('fabric.client.gametest.modid', 'parapet_test')
+        }
+    }
+}

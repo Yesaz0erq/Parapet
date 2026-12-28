@@ -32,6 +32,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -251,48 +252,86 @@ public final class ParrotCageBlock extends Block implements EntityBlock {
     }
 
     public boolean placeCage(BlockPlaceContext context, BlockState base) {
-        Level level = context.getLevel();
+        if (!(context.getLevel() instanceof ServerLevel level)) return false;
+        BlockPos root = context.getClickedPos().immutable();
         Direction facing = base.getValue(FACING);
         Player player = context.getPlayer();
-        var overrides = context.getItemInHand().get(DataComponents.BLOCK_STATE);
+        ItemStack stack = context.getItemInHand();
+        var overrides = stack.get(DataComponents.BLOCK_STATE);
         if (overrides != null && overrides.apply(base) != base) return false;
 
-        List<BlockPos> cells = size.parts.stream().map(p -> cell(context.getClickedPos(), facing, p)).toList();
-        if (!loaded(level, context.getClickedPos(), facing)) return false;
-        BlockPos far = cell(context.getClickedPos(), facing, size.parts.getLast());
-        AABB volume = AABB.encapsulatingFullBlocks(BlockPos.min(context.getClickedPos(), far), BlockPos.max(context.getClickedPos(), far));
-        if (!level.getEntities((net.minecraft.world.entity.Entity) null, volume.deflate(1e-6), entity -> entity.isAlive() && !entity.isSpectator()).isEmpty()) {
+        if (!loaded(level, root, facing)) return false;
+        List<BlockPos> cells = size.parts.stream().map(p -> cell(root, facing, p)).toList();
+        // Keep the entire interior safe for mobs and players. Loose items and XP do not block building.
+        AABB volume = AABB.encapsulatingFullBlocks(root, cells.getLast()).deflate(1e-6);
+        if (!level.isUnobstructed(null, Shapes.create(volume))
+            || !level.getEntitiesOfClass(LivingEntity.class, volume, e -> e.isAlive() && !e.isSpectator()).isEmpty()) {
             if (player != null) player.sendOverlayMessage(Component.translatable("message.parapet.cage.space_occupied"));
             return false;
         }
-        if (!level.isUnobstructed(null, Shapes.create(AABB.encapsulatingFullBlocks(context.getClickedPos(), far)))) return false;
         BlockState[] originals = new BlockState[cells.size()];
         for (int i = 0; i < cells.size(); i++) {
             BlockPos pos = cells.get(i);
             if (!level.isInWorldBounds(pos) || !level.getWorldBorder().isWithinBounds(pos)) return false;
             if (player != null && (!level.mayInteract(player, pos)
-                || !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand()))) return false;
+                || !player.mayUseItemAt(pos, context.getClickedFace(), stack))) return false;
             originals[i] = level.getBlockState(pos);
             if (originals[i].hasBlockEntity() || !originals[i].canBeReplaced(BlockPlaceContext.at(context, pos, context.getClickedFace()))
-                || !level.isUnobstructed(base.setValue(PART, size.parts.get(i)), pos, CollisionContext.placementContext(player))) return false;
-        }
-        for (int i = 0; i < cells.size(); i++) {
-            if (!level.setBlock(cells.get(i), base.setValue(PART, size.parts.get(i)), QUIET)) {
-                for (int j = i - 1; j >= 0; j--) level.setBlock(cells.get(j), originals[j], QUIET);
+                || !level.isUnobstructed(base.setValue(PART, size.parts.get(i)), pos, CollisionContext.placementContext(player))) {
+                if (player != null) player.sendOverlayMessage(Component.translatable("message.parapet.cage.no_room",
+                    size.width, size.depth, size.height));
                 return false;
             }
         }
-        if (CageBirdCargo.isOccupied(context.getItemInHand()) && level instanceof ServerLevel server
-            && !CageBirdCargo.restore(server, context.getItemInHand(), player, this, context.getClickedPos(), facing)) {
-            for (int i = cells.size() - 1; i >= 0; i--) level.setBlock(cells.get(i), originals[i], QUIET);
-            if (player != null) player.sendOverlayMessage(Component.translatable("message.parapet.cage.cargo_unavailable"));
+        for (int i = 0; i < cells.size(); i++) {
+            if (!level.setBlock(cells.get(i), base.setValue(PART, size.parts.get(i)), QUIET)) {
+                rollbackPlacement(level, cells, originals, facing, i + 1);
+                return false;
+            }
+        }
+        if (!(level.getBlockEntity(root) instanceof CageFittingsBlockEntity storage)) {
+            rollbackPlacement(level, cells, originals, facing, cells.size());
             return false;
         }
-        for (BlockPos pos : cells) {
-            level.updateNeighborsAt(pos, this);
+        // BlockItem consumes the stack on a true return even if a neighbour has removed the base.
+        // Suppress shell loot until the entire structure and its cargo are committed.
+        storage.setPlacing(true);
+        try {
+            for (BlockPos pos : cells) {
+                if (!level.getBlockState(pos).is(this)) break;
+                level.updateNeighborsAt(pos, this);
+                level.getBlockState(pos).updateNeighbourShapes(level, pos, UPDATE_ALL);
+            }
+            if (!complete(level, root, facing) || level.getBlockEntity(root) != storage) {
+                rollbackPlacement(level, cells, originals, facing, cells.size());
+                if (player != null) player.sendOverlayMessage(Component.translatable("message.parapet.cage.placement_cancelled"));
+                return false;
+            }
+            if (CageBirdCargo.isOccupied(stack) && !CageBirdCargo.restore(level, stack, player, this, root, facing)) {
+                rollbackPlacement(level, cells, originals, facing, cells.size());
+                if (player != null) player.sendOverlayMessage(Component.translatable("message.parapet.cage.cargo_unavailable"));
+                return false;
+            }
+            return true;
+        } finally {
+            storage.setPlacing(false);
+        }
+    }
+
+    private void rollbackPlacement(ServerLevel level, List<BlockPos> cells, BlockState[] originals, Direction facing, int count) {
+        // Restore replaceable terrain, but leave replacements made by other blocks or mods alone.
+        for (int i = count - 1; i >= 0; i--) {
+            BlockPos pos = cells.get(i);
+            BlockState now = level.getBlockState(pos);
+            if (now.isAir() || now.is(this) && now.getValue(PART) == size.parts.get(i) && now.getValue(FACING) == facing) {
+                level.setBlock(pos, originals[i], QUIET);
+            }
+        }
+        for (int i = 0; i < count; i++) {
+            BlockPos pos = cells.get(i);
+            level.updateNeighborsAt(pos, level.getBlockState(pos).getBlock());
             level.getBlockState(pos).updateNeighbourShapes(level, pos, UPDATE_ALL);
         }
-        return true;
     }
 
     @Override
@@ -390,6 +429,7 @@ public final class ParrotCageBlock extends Block implements EntityBlock {
         if (member != null && !member.isRemoved()) {
             member = params.getLevel().getBlockEntity(anchor(member.getBlockPos(), state));
         }
+        if (member instanceof CageFittingsBlockEntity cage && cage.isPlacing()) return List.of();
         List<ItemStack> drops = new ArrayList<>();
         drops.add(shell(member));
         drops.addAll(contents(state, member));

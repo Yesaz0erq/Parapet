@@ -28,10 +28,13 @@ final class SulfurCrestedCockatooModel {
         PartDefinition head = bird.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(60, 0).addBox(-5.0F, -7.3F, -5.6F, 10.0F, 10.0F, 10.0F)
                 .texOffs(74, 22).addBox(-4.5F, -8.17F, -5.11F, 9.0F, 1.0F, 9.0F)
-                .texOffs(0, 37).addBox(-3.0F, -3.55F, -9.9F, 6.0F, 4.0F, 5.0F)
+                .texOffs(0, 37).addBox(-3.0F, -3.55F, -7.9F, 6.0F, 4.0F, 3.0F)
                 .texOffs(31, 37).addBox(-2.5F, -0.35F, -8.7F, 5.0F, 3.0F, 4.0F)
                 .texOffs(55, 37).addBox(-2.0F, 0.09F, -9.84F, 4.0F, 2.0F, 2.0F)
-                .texOffs(72, 37).addBox(-2.5F, -4.45F, -6.39F, 5.0F, 1.0F, 1.0F),
+                .texOffs(72, 37).addBox(-2.5F, -4.45F, -6.39F, 5.0F, 1.0F, 1.0F)
+                .texOffs(79, 218).addBox(-2.5F, -2.36F, -9.9F, 5.0F, 3.0F, 3.0F)
+                .texOffs(96, 218).addBox(-2.0F, -4.16F, -7.62F, 4.0F, 1.0F, 2.0F)
+                .texOffs(109, 218).addBox(-1.5F, 1.87F, -9.72F, 3.0F, 1.0F, 1.0F),
             PartPose.offset(0.0F, -18.97F, -3.1F));
 
         PartDefinition crest = head.addOrReplaceChild("crest", CubeListBuilder.create(),
@@ -68,14 +71,17 @@ final class SulfurCrestedCockatooModel {
         bird.addOrReplaceChild("tail", CubeListBuilder.create()
                 .texOffs(0, 82).addBox(-4.0F, -1.18F, -0.5F, 8.0F, 2.0F, 11.0F)
                 .texOffs(52, 82).addBox(-3.0F, -1.31F, 9.85F, 6.0F, 2.0F, 8.0F)
-                .texOffs(0, 110).addBox(-2.0F, -0.44F, 17.2F, 4.0F, 1.0F, 2.0F),
+                .texOffs(0, 110).addBox(-2.0F, -0.44F, 17.2F, 4.0F, 1.0F, 2.0F)
+                .texOffs(52, 218).addBox(-3.0F, -1.48F, 0.05F, 6.0F, 1.0F, 7.0F),
             PartPose.offsetAndRotation(0.0F, -7.95F, 5.06F, -0.2618F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_wing", CubeListBuilder.create()
                 .texOffs(0, 52).addBox(0.0F, -0.67F, -3.24F, 2.0F, 14.0F, 8.0F)
-                .texOffs(68, 52).addBox(-0.09F, 11.71F, -0.38F, 1.0F, 10.0F, 5.0F)
+                .texOffs(68, 52).addBox(-0.09F, 11.71F, -0.38F, 1.0F, 7.0F, 5.0F)
                 .texOffs(0, 200).addBox(1.37F, -0.9F, -2.76F, 1.0F, 7.0F, 6.0F)
-                .texOffs(70, 200).addBox(0.24F, 11.51F, 1.07F, 1.0F, 6.0F, 4.0F),
+                .texOffs(70, 200).addBox(0.24F, 11.51F, 1.07F, 1.0F, 6.0F, 4.0F)
+                .texOffs(0, 218).addBox(1.22F, 5.04F, -1.87F, 1.0F, 5.0F, 6.0F)
+                .texOffs(30, 218).addBox(0.005F, 17.81F, 0.36F, 1.0F, 4.0F, 4.0F),
             PartPose.offsetAndRotation(5.37F, -18.19F, 0.12F, 0.6458F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_leg", CubeListBuilder.create()
@@ -90,9 +96,11 @@ final class SulfurCrestedCockatooModel {
 
         bird.addOrReplaceChild("right_wing", CubeListBuilder.create()
                 .texOffs(33, 52).addBox(-2.0F, -0.67F, -3.24F, 2.0F, 14.0F, 8.0F)
-                .texOffs(88, 52).addBox(-0.91F, 11.71F, -0.38F, 1.0F, 10.0F, 5.0F)
+                .texOffs(88, 52).addBox(-0.91F, 11.71F, -0.38F, 1.0F, 7.0F, 5.0F)
                 .texOffs(33, 200).addBox(-2.37F, -0.9F, -2.76F, 1.0F, 7.0F, 6.0F)
-                .texOffs(96, 200).addBox(-1.24F, 11.51F, 1.07F, 1.0F, 6.0F, 4.0F),
+                .texOffs(96, 200).addBox(-1.24F, 11.51F, 1.07F, 1.0F, 6.0F, 4.0F)
+                .texOffs(15, 218).addBox(-2.22F, 5.04F, -1.87F, 1.0F, 5.0F, 6.0F)
+                .texOffs(41, 218).addBox(-1.005F, 17.81F, 0.36F, 1.0F, 4.0F, 4.0F),
             PartPose.offsetAndRotation(-5.37F, -18.19F, 0.12F, 0.6458F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("right_leg", CubeListBuilder.create()

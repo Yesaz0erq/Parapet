@@ -2,6 +2,14 @@
 
 Minecraft Java 版 26.3 的 Fabric 宠物鹦鹉模组，收录 38 个独立鸟类实体。可以在野外让喜欢的鸟主动靠近，驯服后一起旅行、繁殖，也可以把它安置在家中的栖木上。
 
+## 1.0 羽色细节与鸟笼放置
+
+![蓝黄金刚、玄凤、虎皮、非洲灰和彩虹吸蜜在游戏中的合照](art/parrots-1.0.png)
+
+27 套鹦鹉模型保留原有骨架、动作和 16px 像素密度。虎皮和牡丹增加肩部覆羽，玄凤的冠羽多了一层，中大型鹦鹉的喙尖和飞羽末端更有层次。213 张羽色贴图仍使用原尺寸。下载后用浏览器打开[模型对比页](docs/plumage-1.0.html)，可以逐套查看改动和新版背面。
+
+五档鸟笼都会在放置时检查完整性。若周围方块更新导致笼体缺失，手中的鸟笼、笼中鸟和配件会保留，可以换个位置重试。地面的掉落物和经验球不再阻止放置。玩家和生物占用的地方仍然不能放笼。
+
 ## 0.13.0 肩栖与互动
 
 在中键互动面板选择「上肩」，可让一只自己的中、小型鹦鹉停在肩上。肩上的鹦鹉免受伤害并随主人传送，按住 Shift 再点击中键即可放下。亲密度达到 15 后可呼哨让鹦鹉回应。各鸟种的生命上限按体型和体长分配，为 8 至 80 点。
@@ -187,7 +195,7 @@ Minecraft Java 版 26.3 的 Fabric 宠物鹦鹉模组，收录 38 个独立鸟�
 
 ## 安装与饲养
 
-使用 Java 25、Minecraft 26.3 和 Fabric Loader 0.20.1。将 `parapet-0.13.0.jar` 与适配 26.3 的 Fabric API 0.167.0+26.3 放入实例的 `mods` 目录。升级时用新版替换原来的 parapet JAR。多人游戏的客户端和服务端都需要安装。
+使用 Java 25、Minecraft 26.3 和 Fabric Loader 0.20.1。将 [parapet-1.0.jar](downloads/parapet-1.0.jar) 与适配 26.3 的 Fabric API 0.167.0+26.3 或更新版本放入实例的 `mods` 目录。升级时用新版替换原来的 parapet JAR。多人游戏的客户端和服务端都需要安装。
 
 野鸟进入 3.25 格以内后，手持它偏好的物品或鸟粮，站定约 2 秒，出现绿色粒子后右击。驯服成功会出现爱心。主人站立空手右击鸟可切换停留与跟随，潜行空手右击鸟会打开互动面板，可查看亲密度并选择轻抚等动作。[驯服距离、成功率与饲养操作](docs/cages-and-care.md)
 
@@ -225,6 +233,8 @@ Minecraft Java 版 26.3 的 Fabric 宠物鹦鹉模组，收录 38 个独立鸟�
 鸟笼、工作台、普通与中大型设施、玩具、配饰和鸟粮均可在 Blockbench 中编辑。[家具与用品工程](art/furniture)
 
 在 Blockbench 中打开任一鸟种工程，点击纹理面板的配色即可切换。工程内嵌原创羽色图集，按每个模型单位一格纹素绘制，保留原版的 16px 观感。
+
+编辑鸟类工程的方块或内嵌贴图后，运行 `python tools/export_parrot_models.py`，把几何和材质同步到游戏资源，再执行构建。[鸟笼测试与模型检查](tools/qa/README.md)
 
 每个工程的「动画」页都内嵌待机、觅食、理羽、抚摸回应、拍翼和滑翔六段可编辑关键帧。游戏按体型读取[小型](src/client/resources/assets/parapet/parrot_clips/pet_parrots.json)、[中型](src/client/resources/assets/parapet/parrot_clips/medium_parrots.json)或[大型](src/client/resources/assets/parapet/parrot_clips/large_parrots.json)动作数据，并叠加步态、注视和转向。[物种专属动作](src/client/resources/assets/parapet/parrot_clips/species_actions.json)包括葵花凤头展冠、和尚幼鸟乞食、吸蜜鹦鹉探舌取食和凯克嬉跳。
 

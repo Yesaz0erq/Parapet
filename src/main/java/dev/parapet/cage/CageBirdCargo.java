@@ -261,6 +261,11 @@ public final class CageBirdCargo {
             }
             added.add(bird);
         }
+        // Entity-load callbacks can also invalidate a cage. Keep the original ticket usable on failure.
+        if (!cage.complete(level, root, facing) || added.stream().anyMatch(PetParrotEntity::isRemoved)) {
+            added.forEach(PetParrotEntity::discard);
+            return false;
+        }
         ledger(level).remove(entry);
         if (owner.hasInfiniteMaterials()) clearContents(stack);
         return true;

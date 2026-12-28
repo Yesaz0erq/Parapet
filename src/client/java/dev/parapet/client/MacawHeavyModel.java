@@ -28,23 +28,29 @@ final class MacawHeavyModel {
         bird.addOrReplaceChild("head", CubeListBuilder.create()
                 .texOffs(60, 0).addBox(-5.5F, -8.03F, -5.6F, 11.0F, 11.0F, 10.0F)
                 .texOffs(74, 22).addBox(-5.0F, -8.9F, -5.11F, 10.0F, 1.0F, 9.0F)
-                .texOffs(0, 37).addBox(-3.5F, -4.505F, -10.9F, 7.0F, 5.0F, 6.0F)
+                .texOffs(0, 37).addBox(-3.5F, -4.505F, -8.9F, 7.0F, 5.0F, 4.0F)
                 .texOffs(31, 37).addBox(-3.0F, -0.755F, -9.7F, 6.0F, 4.0F, 5.0F)
                 .texOffs(55, 37).addBox(-2.5F, 0.135F, -10.84F, 5.0F, 2.0F, 2.0F)
-                .texOffs(72, 37).addBox(-3.0F, -5.405F, -6.39F, 6.0F, 1.0F, 1.0F),
+                .texOffs(72, 37).addBox(-3.0F, -5.405F, -6.39F, 6.0F, 1.0F, 1.0F)
+                .texOffs(99, 218).addBox(-3.0F, -3.315F, -10.9F, 6.0F, 4.0F, 3.0F)
+                .texOffs(0, 233).addBox(-2.5F, -5.115F, -8.62F, 5.0F, 1.0F, 3.0F)
+                .texOffs(17, 233).addBox(-2.0F, 1.915F, -10.72F, 4.0F, 1.0F, 1.0F),
             PartPose.offset(0.0F, -19.33F, -3.1F));
 
         bird.addOrReplaceChild("tail", CubeListBuilder.create()
                 .texOffs(0, 82).addBox(-4.5F, -1.18F, -0.5F, 9.0F, 2.0F, 16.0F)
                 .texOffs(52, 82).addBox(-3.0F, -1.31F, 14.85F, 6.0F, 2.0F, 20.0F)
-                .texOffs(0, 110).addBox(-1.0F, -0.44F, 34.2F, 2.0F, 1.0F, 10.0F),
+                .texOffs(0, 110).addBox(-1.0F, -0.44F, 34.2F, 2.0F, 1.0F, 10.0F)
+                .texOffs(38, 218).addBox(-3.5F, -1.48F, 0.05F, 7.0F, 1.0F, 10.0F),
             PartPose.offsetAndRotation(0.0F, -8.2F, 5.52F, -0.1222F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_wing", CubeListBuilder.create()
                 .texOffs(0, 52).addBox(0.0F, -0.67F, -4.02F, 2.0F, 15.0F, 10.0F)
-                .texOffs(68, 52).addBox(-0.09F, 12.71F, -1.16F, 1.0F, 12.0F, 7.0F)
+                .texOffs(68, 52).addBox(-0.09F, 12.71F, -1.16F, 1.0F, 9.0F, 7.0F)
                 .texOffs(0, 200).addBox(1.37F, -0.9F, -3.54F, 1.0F, 7.0F, 8.0F)
-                .texOffs(70, 200).addBox(0.24F, 11.67F, 0.29F, 1.0F, 8.0F, 6.0F),
+                .texOffs(70, 200).addBox(0.24F, 11.67F, 0.29F, 1.0F, 8.0F, 6.0F)
+                .texOffs(0, 218).addBox(1.22F, 5.48F, -2.65F, 1.0F, 6.0F, 8.0F)
+                .texOffs(73, 218).addBox(0.005F, 20.81F, 0.58F, 1.0F, 4.0F, 5.0F),
             PartPose.offsetAndRotation(5.87F, -19.08F, 0.12F, 0.7854F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_leg", CubeListBuilder.create()
@@ -59,9 +65,11 @@ final class MacawHeavyModel {
 
         bird.addOrReplaceChild("right_wing", CubeListBuilder.create()
                 .texOffs(33, 52).addBox(-2.0F, -0.67F, -4.02F, 2.0F, 15.0F, 10.0F)
-                .texOffs(88, 52).addBox(-0.91F, 12.71F, -1.16F, 1.0F, 12.0F, 7.0F)
+                .texOffs(88, 52).addBox(-0.91F, 12.71F, -1.16F, 1.0F, 9.0F, 7.0F)
                 .texOffs(33, 200).addBox(-2.37F, -0.9F, -3.54F, 1.0F, 7.0F, 8.0F)
-                .texOffs(96, 200).addBox(-1.24F, 11.67F, 0.29F, 1.0F, 8.0F, 6.0F),
+                .texOffs(96, 200).addBox(-1.24F, 11.67F, 0.29F, 1.0F, 8.0F, 6.0F)
+                .texOffs(19, 218).addBox(-2.22F, 5.48F, -2.65F, 1.0F, 6.0F, 8.0F)
+                .texOffs(86, 218).addBox(-1.005F, 20.81F, 0.58F, 1.0F, 4.0F, 5.0F),
             PartPose.offsetAndRotation(-5.87F, -19.08F, 0.12F, 0.7854F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("right_leg", CubeListBuilder.create()

@@ -7,6 +7,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -20,10 +21,11 @@ public final class ParrotCageItem extends BlockItem {
     }
 
     @Override
-    public net.minecraft.world.InteractionResult place(BlockPlaceContext context) {
-        // Wait for authoritative multipart placement before consuming a cage or predicting its blocks.
-        if (context.getLevel().isClientSide()) return net.minecraft.world.InteractionResult.SUCCESS;
-        return super.place(context);
+    public InteractionResult place(BlockPlaceContext context) {
+        // The server checks every cell. Do not swing or predict a successful placement before it replies.
+        if (context.getLevel().isClientSide()) return InteractionResult.SUCCESS_SERVER;
+        InteractionResult result = super.place(context);
+        return result == InteractionResult.SUCCESS ? InteractionResult.SUCCESS_SERVER : result;
     }
 
     @Override

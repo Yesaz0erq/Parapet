@@ -30,19 +30,23 @@ final class CaiqueModel {
                 .texOffs(85, 12).addBox(-1.5F, -2.3F, -6.28F, 3.0F, 2.0F, 3.0F, new CubeDeformation(0.055F))
                 .texOffs(105, 12).addBox(-1.5F, -0.53F, -5.75F, 3.0F, 1.0F, 2.0F, new CubeDeformation(-0.018F))
                 .texOffs(85, 22).addBox(-0.5F, -0.95F, -6.21F, 1.0F, 2.0F, 1.0F)
-                .texOffs(98, 23).addBox(-1.5F, -3.25F, -5.04F, 3.0F, 1.0F, 1.0F),
+                .texOffs(98, 23).addBox(-1.5F, -3.25F, -5.04F, 3.0F, 1.0F, 1.0F)
+                .texOffs(53, 92).addBox(-1.0F, -2.75F, -5.76F, 2.0F, 1.0F, 1.0F),
             PartPose.offset(0.0F, -12.1F, -1.7F));
 
         bird.addOrReplaceChild("tail", CubeListBuilder.create()
                 .texOffs(42, 25).addBox(-3.0F, -0.28F, 0.3F, 6.0F, 1.0F, 6.0F)
-                .texOffs(42, 40).addBox(-2.0F, -0.35F, 5.67F, 4.0F, 1.0F, 5.0F),
+                .texOffs(42, 40).addBox(-2.0F, -0.35F, 5.67F, 4.0F, 1.0F, 5.0F)
+                .texOffs(22, 92).addBox(-2.0F, -0.58F, 0.85F, 4.0F, 1.0F, 4.0F),
             PartPose.offsetAndRotation(0.0F, -6.4F, 3.1F, -0.3665F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_wing", CubeListBuilder.create()
                 .texOffs(0, 28).addBox(0.0F, -0.55F, -2.38F, 1.0F, 7.0F, 5.0F)
-                .texOffs(20, 28).addBox(-0.05F, 5.76F, -0.63F, 1.0F, 4.0F, 3.0F)
+                .texOffs(20, 28).addBox(-0.05F, 5.76F, -0.63F, 1.0F, 3.0F, 3.0F)
                 .texOffs(88, 65).addBox(0.36F, -0.83F, -2.66F, 1.0F, 4.0F, 4.0F)
-                .texOffs(99, 65).addBox(0.15F, 5.64F, 0.29F, 1.0F, 3.0F, 3.0F),
+                .texOffs(99, 65).addBox(0.15F, 5.64F, 0.29F, 1.0F, 3.0F, 3.0F)
+                .texOffs(0, 92).addBox(0.22F, 2.08F, -2.01F, 1.0F, 3.0F, 4.0F)
+                .texOffs(39, 92).addBox(0.045F, 7.86F, 0.11F, 1.0F, 2.0F, 2.0F),
             PartPose.offsetAndRotation(3.91F, -11.9F, 0.52F, 0.5934F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("left_leg", CubeListBuilder.create()
@@ -57,9 +61,11 @@ final class CaiqueModel {
 
         bird.addOrReplaceChild("right_wing", CubeListBuilder.create()
                 .texOffs(0, 28).addBox(-1.0F, -0.55F, -2.38F, 1.0F, 7.0F, 5.0F)
-                .texOffs(20, 28).addBox(-0.95F, 5.76F, -0.63F, 1.0F, 4.0F, 3.0F)
+                .texOffs(20, 28).addBox(-0.95F, 5.76F, -0.63F, 1.0F, 3.0F, 3.0F)
                 .texOffs(108, 65).addBox(-1.36F, -0.83F, -2.66F, 1.0F, 4.0F, 4.0F)
-                .texOffs(119, 65).addBox(-1.15F, 5.64F, 0.29F, 1.0F, 3.0F, 3.0F),
+                .texOffs(119, 65).addBox(-1.15F, 5.64F, 0.29F, 1.0F, 3.0F, 3.0F)
+                .texOffs(11, 92).addBox(-1.22F, 2.08F, -2.01F, 1.0F, 3.0F, 4.0F)
+                .texOffs(46, 92).addBox(-1.045F, 7.86F, 0.11F, 1.0F, 2.0F, 2.0F),
             PartPose.offsetAndRotation(-3.91F, -11.9F, 0.52F, 0.5934F, 0.0F, 0.0F));
 
         bird.addOrReplaceChild("right_leg", CubeListBuilder.create()

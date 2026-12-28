@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "parapet_test",
+  "version": "1.0",
+  "environment": "client",
+  "mixins": ["parapet-test.mixins.json"],
+  "entrypoints": {
+    "main": ["dev.parapet.qa.ReactiveFloor"],
+    "fabric-client-gametest": ["dev.parapet.qa.CagePlacementTest"]
+  }
+}
